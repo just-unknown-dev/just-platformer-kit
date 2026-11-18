@@ -406,7 +406,10 @@ class PlayerControlSystem extends System {
     }
 
     final jumpHeld = input.isDown(jumpAction);
-    final pressedThisFrame = jumpHeld && !control.jumpHeldLastFrame;
+    // A held jump still counts as held, so letting go of a lock while the
+    // button is down does not jump.
+    final pressedThisFrame =
+        jumpHeld && !control.jumpHeldLastFrame && !control.isJumpLocked;
 
     if (pressedThisFrame) {
       control.jumpBufferTimer = control.jumpBufferTime;
@@ -427,7 +430,7 @@ class PlayerControlSystem extends System {
     double currentX,
     double deltaTime,
   ) {
-    final moveX = input.vector(moveAction).dx;
+    final moveX = control.isMovementLocked ? 0.0 : input.vector(moveAction).dx;
     if (moveX.abs() > 0.01) {
       control.facing = moveX > 0 ? 1 : -1;
       final target = moveX * control.moveSpeed;

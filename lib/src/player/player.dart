@@ -2,5 +2,6 @@
 /// input into motion.
 library;
 
+export 'lock_movement_behaviour.dart';
 export 'player_control_component.dart';
 export 'player_control_system.dart';

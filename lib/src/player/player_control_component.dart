@@ -134,4 +134,19 @@ class PlayerControlComponent extends Component {
 
   /// True on the frame the entity touched down, for landing effects.
   bool justLanded = false;
+
+  /// Who holds the character's running now — an animator state running
+  /// `platformer.lockMovement`, say: while any does, left and right are
+  /// ignored and it slows to a stop. Never saved.
+  final Set<Object> movementLocks = {};
+
+  /// Who holds its jumping now: while any does, a press does not jump.
+  /// Never saved.
+  final Set<Object> jumpLocks = {};
+
+  /// Whether anything holds its running ([movementLocks]).
+  bool get isMovementLocked => movementLocks.isNotEmpty;
+
+  /// Whether anything holds its jumping ([jumpLocks]).
+  bool get isJumpLocked => jumpLocks.isNotEmpty;
 }

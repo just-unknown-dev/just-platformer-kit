@@ -39,6 +39,7 @@ abstract final class PlatformerKit {
     // Levels saved by an older kit are brought forward as they load.
     PlatformerMigrations.install(context);
     registerAnimatorBindings(context.animatorBindings);
+    registerAnimatorBehaviours(context.animatorBehaviours);
     // Painted spikes, springs and crumbling ground.
     PlatformerCollisionKinds.register(context.collisionKinds);
   }
@@ -70,6 +71,16 @@ abstract final class PlatformerKit {
       return control == null ? null : control.invulnerabilityTimer > 0;
     });
   }
+
+  /// What an animator state can run on a platformer character: holding its
+  /// movement while it plays ([LockMovementBehaviour]) — into [behaviours],
+  /// an engine's (`context.animatorBehaviours`). Safe to call more than
+  /// once.
+  static void registerAnimatorBehaviours(AnimatorBehaviours behaviours) =>
+      behaviours.register(
+        LockMovementBehaviour.id,
+        const LockMovementBehaviour(),
+      );
 
   /// Adds every platformer system to [world].
   ///
@@ -130,6 +141,7 @@ final class _PlatformerKitExtension implements RefreshableExtension {
   void refresh(EngineContext context) {
     context.definitions.refresh(PlatformerDefinitions.all);
     PlatformerKit.registerAnimatorBindings(context.animatorBindings);
+    PlatformerKit.registerAnimatorBehaviours(context.animatorBehaviours);
     PlatformerCollisionKinds.register(context.collisionKinds);
   }
 }

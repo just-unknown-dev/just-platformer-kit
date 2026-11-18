@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0-beta.1
+
+Requires just_game_engine ^2.1.0 and just_editor_core ^0.2.0. The Asset Store manifest asks for just_game_engine ^2.1.0 and just_game_engine_editor ^0.2.0.
+
+### Breaking
+
+- **Parallax is measured from where play starts**, not from the world's origin. A `ParallaxRectComponent` layer is where it was placed while the camera is where it was when play began (or when the layer first appeared), and moves by how far the camera has moved since, times `1 - scrollFactor`. Before, it moved by the camera's whole position, so every layer jumped by the camera's start position as play began, and the editor and its game preview showed the level as it never was in play. The start is taken once the camera has been placed: in the fixed update, or the frame for a camera brain in `CameraUpdateMode.frame`, never from a frame drawn before it. A level laid out for the old reckoning moves its layers by `start × (1 − factor)` to look as it did.
+
+### Added
+
+- **Lock movement**, an animator state behaviour (`LockMovementBehaviour`, registered as `platformer.lockMovement` by `PlatformerKit.install`, and by `registerAnimatorBehaviours`): while a state running it plays, the player's running is held — and, set so, its jumping — and let go as the state is left. An attack that plants the feet, a landing that takes a moment: pick it in the Animator's Behaviours list.
+- `PlayerControlComponent.movementLocks` and `jumpLocks` (and `isMovementLocked`, `isJumpLocked`): who holds the character's running and jumping now. Never saved.
+- `ParallaxRectComponent.cameraX` and `cameraY`: where the camera was when the layer started scrolling. Never saved.
+
 ## 0.2.0-beta.1
 
 Requires just_game_engine ^2.0.0 and just_editor_core ^0.1.0. The Asset Store manifest asks for just_game_engine ^2.0.0 and just_game_engine_editor ^0.1.0.

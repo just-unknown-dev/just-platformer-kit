@@ -129,6 +129,25 @@ void main() {
       expect(cameras.brain.liveCamera?.name, 'ZoneHigh');
     });
 
+    test('a zone holds its height through jumps, unless locked or asked', () {
+      bool snaps(List<Component> parts) =>
+          parts.any((c) => c is CameraPlatformSnapComponent);
+      expect(snaps(PlatformerCamera.zone(size: const Size(400, 400))), isTrue);
+      expect(
+        snaps(PlatformerCamera.zone(size: const Size(400, 400), lockY: true)),
+        isFalse,
+      );
+      expect(
+        snaps(
+          PlatformerCamera.zone(
+            size: const Size(400, 400),
+            platformSnap: false,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
     test('lockX pins the camera to the zone centre', () {
       zone(const Offset(800, 400), size: const Size(600, 600), lockX: true);
       movePlayerTo(const Offset(1000, 500));

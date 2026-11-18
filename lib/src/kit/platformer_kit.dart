@@ -21,7 +21,7 @@ import 'platformer_migrations.dart';
 abstract final class PlatformerKit {
   /// What the kit teaches an engine: how to save and load every platformer
   /// component, the migrations for levels an older kit saved, the animator
-  /// bindings and the collision kinds.
+  /// bindings, the collision kinds and the camera stage.
   ///
   /// Give it to the engine before loading a level that uses them —
   /// `EngineConfig(extensions: [PlatformerKit.extension])`, or
@@ -42,7 +42,16 @@ abstract final class PlatformerKit {
     registerAnimatorBehaviours(context.animatorBehaviours);
     // Painted spikes, springs and crumbling ground.
     PlatformerCollisionKinds.register(context.collisionKinds);
+    registerCameraStages(context.cameraRegistries.stages);
   }
+
+  /// What a virtual camera can do in a platformer, beyond the engine's own
+  /// stages: hold its height through a jump
+  /// ([CameraPlatformSnapComponent]) — into [stages], an engine's
+  /// (`context.cameraRegistries.stages`) or one brain's. Safe to call more
+  /// than once.
+  static void registerCameraStages(CameraStageRegistry stages) =>
+      stages.register(const CameraPlatformSnapStage(), override: true);
 
   /// What an animator graph can bind a parameter to on a platformer
   /// character, beyond the engine's velocity and health: whether it stands
@@ -134,8 +143,8 @@ final class _PlatformerKitExtension implements RefreshableExtension {
   @override
   void install(EngineContext context) => PlatformerKit.install(context);
 
-  /// After a hot reload, in an editor: the components, bindings and
-  /// collision kinds as the code now makes them. Each replaces by key; the
+  /// After a hot reload, in an editor: the components, bindings, collision
+  /// kinds and camera stage as the code now makes them. Each replaces by key; the
   /// migrations, which append, are left as installed.
   @override
   void refresh(EngineContext context) {
@@ -143,5 +152,6 @@ final class _PlatformerKitExtension implements RefreshableExtension {
     PlatformerKit.registerAnimatorBindings(context.animatorBindings);
     PlatformerKit.registerAnimatorBehaviours(context.animatorBehaviours);
     PlatformerCollisionKinds.register(context.collisionKinds);
+    PlatformerKit.registerCameraStages(context.cameraRegistries.stages);
   }
 }

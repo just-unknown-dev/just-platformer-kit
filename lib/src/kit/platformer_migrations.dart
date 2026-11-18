@@ -69,6 +69,8 @@ abstract final class PlatformerMigrations {
           priority: (f['priority'] as num?)?.toInt() ?? 0,
           lockX: f['lockX'] == true,
           lockY: f['lockY'] == true,
+          // What an old zone did: it followed jumps.
+          platformSnap: false,
         ))
           ?registry.encode(component),
       ]);

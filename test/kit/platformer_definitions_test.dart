@@ -152,6 +152,15 @@ void main() {
     expect(restored.gravityY, closeTo(1850, 1e-9));
   });
 
+  test('CameraPlatformSnapComponent keeps its room and fall damping', () {
+    final restored = roundTrip(
+      CameraPlatformSnapComponent(jumpRoom: 0.42, fallDamping: 0.08),
+    );
+
+    expect(restored.jumpRoom, closeTo(0.42, 1e-9));
+    expect(restored.fallDamping, closeTo(0.08, 1e-9));
+  });
+
   test('ParallaxRectComponent keeps its scroll factors', () {
     final restored = roundTrip(
       ParallaxRectComponent(scrollFactorX: 0.15, scrollFactorY: 0.85),

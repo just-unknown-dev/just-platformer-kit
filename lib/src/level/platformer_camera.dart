@@ -4,11 +4,13 @@ library;
 import 'package:flutter/painting.dart' show Size;
 import 'package:just_game_engine/just_game_engine.dart';
 
+import 'camera_platform_snap_component.dart';
 import 'platformer_tags.dart';
 
 /// Camera set-ups a platformer reaches for, built from the engine's virtual
-/// camera components. The kit has no camera components or systems of its
-/// own: a camera zone is a shot with a trigger around it.
+/// camera components: a camera zone is a shot with a trigger around it. The
+/// kit's one camera component of its own, [CameraPlatformSnapComponent],
+/// keeps a zone's shot still through the player's jumps.
 abstract final class PlatformerCamera {
   /// Priority a zone's shot starts from — above a level's main camera (10),
   /// so an entered zone wins without anyone tuning numbers.
@@ -19,7 +21,9 @@ abstract final class PlatformerCamera {
   ///
   /// [lockX] / [lockY] hold that axis at the zone's centre instead of
   /// following the player — a vertical shaft that does not scroll sideways.
-  /// Where zones overlap, the higher [priority] wins.
+  /// Where zones overlap, the higher [priority] wins. With [platformSnap],
+  /// a zone that follows vertically holds its height through jumps
+  /// ([CameraPlatformSnapComponent]).
   ///
   /// With several players, point the zone at their group: [follow] and
   /// [target] set to the target group's entity
@@ -31,6 +35,7 @@ abstract final class PlatformerCamera {
     int priority = 0,
     bool lockX = false,
     bool lockY = false,
+    bool platformSnap = true,
     String playerTag = PlatformerTags.player,
     EntityTarget? follow,
     EntityTarget? target,
@@ -48,6 +53,7 @@ abstract final class PlatformerCamera {
         zoom: zoom,
       ),
       CameraFramingComponent(followX: !lockX, followY: !lockY),
+      if (platformSnap && !lockY) CameraPlatformSnapComponent(),
       CameraTriggerComponent(
         width: size.width,
         height: size.height,

@@ -396,6 +396,46 @@ abstract final class PlatformerDefinitions {
         ],
       );
 
+  /// Platform snapping on a virtual camera, shown with the engine's camera
+  /// components.
+  static ComponentDefinition<CameraPlatformSnapComponent>
+  get cameraPlatformSnap => ComponentDefinition<CameraPlatformSnapComponent>(
+    type: 'CameraPlatformSnapComponent',
+    hints: const ComponentHints(
+      dimensions: Dimensions.twoD,
+      name: 'Camera Platform Snap',
+      group: 'Camera',
+      description:
+          'Holds the camera\'s height through jumps: it follows the ground '
+          'the target stands on, a fall, or a jump that goes too high.',
+      icon: Icons.vertical_align_bottom,
+      accentColor: Color(0xFF26C6DA),
+      fields: {
+        'jumpRoom': FieldHint(
+          label: 'Jump room',
+          scrub: ScrubHint(step: 0.01, fractionDigits: 2),
+        ),
+        'fallDamping': FieldHint(
+          label: 'Fall damping (s)',
+          scrub: ScrubHint(step: 0.05, fractionDigits: 2),
+        ),
+      },
+    ),
+    create: CameraPlatformSnapComponent.new,
+    fields: [
+      _decimal(
+        'jumpRoom',
+        (c) => (c as CameraPlatformSnapComponent).jumpRoom,
+        (c, v) => (c as CameraPlatformSnapComponent).jumpRoom = v,
+      ),
+      _decimal(
+        'fallDamping',
+        (c) => (c as CameraPlatformSnapComponent).fallDamping,
+        (c, v) => (c as CameraPlatformSnapComponent).fallDamping = v,
+      ),
+    ],
+  );
+
   static ComponentDefinition<PlatformComponent> get platform =>
       ComponentDefinition<PlatformComponent>(
         type: 'PlatformComponent',
@@ -746,6 +786,7 @@ abstract final class PlatformerDefinitions {
     goal,
     levelBounds,
     parallaxRect,
+    cameraPlatformSnap,
     platform,
     movingPlatform,
     playerControl,

@@ -2465,6 +2465,7 @@
             },
             "zoom": 1.0,
             "dutch": 0.0,
+            "pixelArtUnit": 0.0,
             "projection": "orthographic",
             "fieldOfView": 1.0471975511965976,
             "nearClip": -10000.0,
